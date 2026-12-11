@@ -14,6 +14,9 @@ let serpent = [
   { x: 8, y: 10 },   // le bout de la queue
 ];
 
+let direction = { x: 1, y: 0 };
+let vitesse = 150;      
+let dernierPas = 0; 
 
 // ---------- L'ÉTAT DU JEU ----------
 // TODO étape 1 : le serpent
@@ -22,6 +25,14 @@ let serpent = [
 
 function estSurLeSerpent(x, y) {
   return serpent.some(p => p.x === x && p.y === y);
+}
+
+function avancer() {
+  const tete = serpent[0];
+  const nouvelleTete = { x: tete.x + direction.x, y: tete.y + direction.y };
+
+  serpent.unshift(nouvelleTete);  
+  serpent.pop();
 }
 
 // Renvoie [caractère, couleur].
@@ -66,7 +77,10 @@ function dessiner() {
 
 
 function boucle(temps) {
-  // TODO étape 2 : faire avancer le serpent à intervalle régulier
+  if (temps - dernierPas > vitesse) {
+    avancer();
+    dernierPas = temps;
+  }
   dessiner();
   requestAnimationFrame(boucle);
 }
