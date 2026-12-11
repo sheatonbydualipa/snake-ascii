@@ -33,6 +33,9 @@ let serpent = [
   { x: 8, y: 10 },   // le bout de la queue
 ];
 
+let pomme;
+let score = 0;
+
 let direction = { x: 1, y: 0 };
 let prochaineDirection = direction;
 let vitesse = 150;      
@@ -47,13 +50,28 @@ function estSurLeSerpent(x, y) {
   return serpent.some(p => p.x === x && p.y === y);
 }
 
+function placerPomme() {
+  do {
+    pomme = {
+      x: 1 + Math.floor(Math.random() * (COLONNES - 2)),
+      y: 1 + Math.floor(Math.random() * (LIGNES - 2)),
+    };
+  } while (estSurLeSerpent(pomme.x, pomme.y));
+}
+
 function avancer() {
   direction = prochaineDirection;
   const tete = serpent[0];
   const nouvelleTete = { x: tete.x + direction.x, y: tete.y + direction.y };
 
   serpent.unshift(nouvelleTete);  
-  serpent.pop();
+  if(tete.x===pomme.x && tete.y===pomme.y){
+    placerPomme();
+    score++;
+    afficherScore();
+  }else{
+    serpent.pop();
+  }
 }
 
 // Renvoie [caractère, couleur].
@@ -72,7 +90,10 @@ function caractere(x, y) {
   }
 
 
-  // TODO étape 4 : la pomme
+
+  if (pomme.x === x && pomme.y === y) {
+    return ['*', '#f87171'];
+  }
 
   // le sol
   return ['.', '#1f2937'];
@@ -96,6 +117,10 @@ function dessiner() {
   }
 }
 
+function afficherScore() {
+  document.getElementById('score').textContent = 'Score : ' + score;
+}
+
 
 function boucle(temps) {
   if (temps - dernierPas > vitesse) {
@@ -105,4 +130,5 @@ function boucle(temps) {
   dessiner();
   requestAnimationFrame(boucle);
 }
+placerPomme();
 requestAnimationFrame(boucle);
