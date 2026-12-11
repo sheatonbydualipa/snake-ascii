@@ -3,16 +3,16 @@ const ctx = canvas.getContext('2d');
 
 document.addEventListener('keydown', function (e) {
   if (e.key === 'ArrowUp' && direction.y === 0) {
-    direction = { x: 0, y: -1 };
+    prochaineDirection = { x: 0, y: -1 };
   }
   if (e.key === 'ArrowDown' && direction.y === 0) {
-    direction = { x: 0, y: 1 };
+    prochaineDirection = { x: 0, y: 1 };
   }
   if (e.key === 'ArrowLeft' && direction.x === 0) {
-    direction = { x: -1, y: 0 };
+    prochaineDirection = { x: -1, y: 0 };
   }
   if (e.key === 'ArrowRight' && direction.x === 0) {
-    direction = { x: 1, y: 0 };
+    prochaineDirection = { x: 1, y: 0 };
   }
 
   if (e.key.startsWith('Arrow')) {
@@ -34,6 +34,7 @@ let serpent = [
 ];
 
 let direction = { x: 1, y: 0 };
+let prochaineDirection = direction;
 let vitesse = 150;      
 let dernierPas = 0; 
 
@@ -47,6 +48,7 @@ function estSurLeSerpent(x, y) {
 }
 
 function avancer() {
+  direction = prochaineDirection;
   const tete = serpent[0];
   const nouvelleTete = { x: tete.x + direction.x, y: tete.y + direction.y };
 
