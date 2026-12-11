@@ -8,14 +8,23 @@ const LIGNES = 20;      // hauteur du terrain (en cases)
 canvas.width = COLONNES * TAILLE;
 canvas.height = LIGNES * TAILLE;
 
+let serpent = [
+  { x: 10, y: 10 },  // la tête
+  { x: 9, y: 10 },
+  { x: 8, y: 10 },   // le bout de la queue
+];
+
+
 // ---------- L'ÉTAT DU JEU ----------
 // TODO étape 1 : le serpent
 // TODO étape 2 : la direction
 // TODO étape 4 : la pomme
 
+function estSurLeSerpent(x, y) {
+  return serpent.some(p => p.x === x && p.y === y);
+}
 
-// ---------- QUE DESSINER DANS LA CASE (x, y) ? ----------
-// Renvoie [caractère, couleur], comme dans la scène de la mer.
+// Renvoie [caractère, couleur].
 function caractere(x, y) {
   // les murs
   if (x === 0 || y === 0 || x === COLONNES - 1 || y === LIGNES - 1) {
@@ -23,6 +32,14 @@ function caractere(x, y) {
   }
 
   // TODO étape 1 : la tête et le corps du serpent
+  if (serpent[0].x === x && serpent[0].y === y) {
+    return ['@', '#4ade80'];
+  }
+  if (estSurLeSerpent(x, y)) {
+    return ['o', '#22c55e'];
+  }
+
+
   // TODO étape 4 : la pomme
 
   // le sol
@@ -30,7 +47,6 @@ function caractere(x, y) {
 }
 
 
-// ---------- DESSINER TOUT LE TERRAIN ----------
 function dessiner() {
   ctx.fillStyle = '#0b0f14';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -49,7 +65,6 @@ function dessiner() {
 }
 
 
-// ---------- LA BOUCLE DU JEU ----------
 function boucle(temps) {
   // TODO étape 2 : faire avancer le serpent à intervalle régulier
   dessiner();
