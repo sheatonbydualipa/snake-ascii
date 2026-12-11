@@ -1,6 +1,25 @@
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowUp' && direction.y === 0) {
+    direction = { x: 0, y: -1 };
+  }
+  if (e.key === 'ArrowDown' && direction.y === 0) {
+    direction = { x: 0, y: 1 };
+  }
+  if (e.key === 'ArrowLeft' && direction.x === 0) {
+    direction = { x: -1, y: 0 };
+  }
+  if (e.key === 'ArrowRight' && direction.x === 0) {
+    direction = { x: 1, y: 0 };
+  }
+
+  if (e.key.startsWith('Arrow')) {
+    e.preventDefault();
+  }
+});
+
 const TAILLE = 20;      // taille d'une case en pixels
 const COLONNES = 30;    // largeur du terrain (en cases)
 const LIGNES = 20;      // hauteur du terrain (en cases)
