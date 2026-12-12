@@ -81,7 +81,7 @@ function avancer() {
   }
 
   serpent.unshift(nouvelleTete);  
-  if(tete.x===pomme.x && tete.y===pomme.y){
+  if(nouvelleTete.x===pomme.x && nouvelleTete.y===pomme.y){
     placerPomme();
     score++;
     afficherScore();
