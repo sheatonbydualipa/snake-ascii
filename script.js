@@ -18,6 +18,13 @@ document.addEventListener('keydown', function (e) {
   if (e.key.startsWith('Arrow')) {
     e.preventDefault();
   }
+
+  if (e.key === ' ' && perdu) {
+    nouvellePartie();
+  }
+  if (e.key === ' ') {
+    e.preventDefault();
+  }
 });
 
 const TAILLE = 20;      // taille d'une case en pixels
@@ -27,19 +34,24 @@ const LIGNES = 20;      // hauteur du terrain (en cases)
 canvas.width = COLONNES * TAILLE;
 canvas.height = LIGNES * TAILLE;
 
-let serpent = [
-  { x: 10, y: 10 },  // la tête
-  { x: 9, y: 10 },
-  { x: 8, y: 10 },   // le bout de la queue
-];
+let serpent, direction, prochaineDirection, pomme, score, perdu;
+let vitesse = 150;
+let dernierPas = 0;
 
-let pomme;
-let score = 0;
-
-let direction = { x: 1, y: 0 };
-let prochaineDirection = direction;
-let vitesse = 150;      
-let dernierPas = 0; 
+function nouvellePartie() {
+  serpent = [
+    { x: 10, y: 10 },
+    { x: 9, y: 10 },
+    { x: 8, y: 10 },
+  ];
+  direction = { x: 1, y: 0 };
+  prochaineDirection = direction;
+  score = 0;
+  perdu = false;
+  placerPomme();  
+  afficherScore();
+}
+ 
 
 function estSurLeSerpent(x, y) {
   return serpent.some(p => p.x === x && p.y === y);
@@ -58,6 +70,15 @@ function avancer() {
   direction = prochaineDirection;
   const tete = serpent[0];
   const nouvelleTete = { x: tete.x + direction.x, y: tete.y + direction.y };
+
+  if(nouvelleTete.x ===0 || nouvelleTete.y === 0 || nouvelleTete.x === COLONNES-1 || nouvelleTete.y === LIGNES-1){
+    perdu=true;
+    return;
+  }
+  if(estSurLeSerpent(nouvelleTete.x, nouvelleTete.y)){
+    perdu=true;
+    return;
+  }
 
   serpent.unshift(nouvelleTete);  
   if(tete.x===pomme.x && tete.y===pomme.y){
@@ -109,6 +130,14 @@ function dessiner() {
       ctx.fillText(ch, x * TAILLE + TAILLE / 2, y * TAILLE + TAILLE / 2);
     }
   }
+
+  if (perdu) {
+    ctx.fillStyle = 'rgba(11, 15, 20, 0.7)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#f87171';
+    ctx.font = 'bold 48px monospace';
+    ctx.fillText('PERDU', canvas.width / 2, canvas.height / 2);
+  }
 }
 
 function afficherScore() {
@@ -117,12 +146,13 @@ function afficherScore() {
 
 
 function boucle(temps) {
-  if (temps - dernierPas > vitesse) {
+  if (!perdu && temps - dernierPas > vitesse) {
     avancer();
     dernierPas = temps;
   }
   dessiner();
   requestAnimationFrame(boucle);
 }
-placerPomme();
+
+nouvellePartie();
 requestAnimationFrame(boucle);
