@@ -41,11 +41,6 @@ let prochaineDirection = direction;
 let vitesse = 150;      
 let dernierPas = 0; 
 
-// ---------- L'ÉTAT DU JEU ----------
-// TODO étape 1 : le serpent
-// TODO étape 2 : la direction
-// TODO étape 4 : la pomme
-
 function estSurLeSerpent(x, y) {
   return serpent.some(p => p.x === x && p.y === y);
 }
@@ -81,7 +76,6 @@ function caractere(x, y) {
     return ['#', '#4a5568'];
   }
 
-  // TODO étape 1 : la tête et le corps du serpent
   if (serpent[0].x === x && serpent[0].y === y) {
     return ['@', '#4ade80'];
   }
